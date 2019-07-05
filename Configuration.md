@@ -10,7 +10,7 @@ return [
 ];
 ```
 
-### Configuration table
+## Configuration table
 | Settings      | Values        | Description                                                               |
 | ------------- |-------------- | ------------------------------------------------------------------------- |
 | server_name   | string        | The service name, used in the page title                                  |
@@ -19,5 +19,10 @@ return [
 | storage_type  | file          | If using cron. How save test results. Currently only file is available    |
 | file_name     | string        | If using file. Where save test results                                    |
 
-### Tests
-See [Tests page](https://github.com/Matte23/server-status-page/wiki/Tests)
+### Request vs Cron
+`cron` is better than `request`, as it allows faster page retrieving.
+However `request` is useful when you don't have write permissions.
+If you want to use `cron` you have to set up an external system for calling cron.php periodically (like crontab)
+
+## Tests
+See [Tests page](https://github.com/Matte23/server-status-page/wiki/Tests) 
