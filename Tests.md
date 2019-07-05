@@ -24,8 +24,49 @@ Tests configuration are stored into the config.json file. Example:
 }
 ```
 Every test should have those entries:
+
 | Entry | Description                                   |
-| ----- | ----------------------------------------------|
+| ----- | --------------------------------------------- |
 | name  | The name of the service, used on the web page |
 | type  | The Tester name                               |
 | data  | The data object to pass to the Tester         |
+
+# Testers
+## Ping
+This test return Operational if an host is online, false otherwise.
+
+Data:
+
+| Entry | Description                                   |
+| ----- | --------------------------------------------- |
+| ip    | The ip of the host                            |
+
+## HTTP
+This test return Operational if a web page returns 200, Offline if it's not available, Error otherwise.
+
+Data:
+
+| Entry | Description                                   |
+| ----- | --------------------------------------------- |
+| url   | The url of the web page                       |
+
+## Port
+This test return Operational if a port is opened, Offline otherwise.
+
+Data:
+
+| Entry | Description                                   |
+| ----- | --------------------------------------------- |
+| ip    | The ip of the host                            |
+| port  | The port to check                             |
+
+## Telnet
+This test return Operational if a telnet server return a string equals to the expected entry, Offline if the server is unvailable, Error otherwise. This test is useful to check if a SMTP / IMAP server is working properly
+
+Data:
+
+| Entry    | Description                                   |
+| -------- | --------------------------------------------- |
+| ip       | The ip of the host                            |
+| port     | The port of the service                       |
+| expected | The expected response of the server           |
