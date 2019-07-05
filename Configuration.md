@@ -1,12 +1,14 @@
 The config.php file hold the configuration. Here is an example
 
-`return [
+```
+return [
     'server_name' => 'Server name',
     'config_file' => 'config.json',
     'update_method' => 'cron',
     'storage_type' => 'file',
     'file_name' => 'test_results'
-];`
+];
+```
 
 ### Configuration table
 | Settings      | Values        | Description                                                               |
@@ -18,4 +20,4 @@ The config.php file hold the configuration. Here is an example
 | file_name     | string        | If using file. Where save test results                                    |
 
 ### Tests
-See Tests page
+See [Tests page](https://github.com/Matte23/server-status-page/wiki/Tests)
