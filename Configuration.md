@@ -11,13 +11,13 @@ return [
 ```
 
 ## Configuration table
-| Settings      | Values            | Description                                                               |
-| ------------- |------------------ | ------------------------------------------------------------------------- |
-| server_name   | string            | The service name, used in the page title                                  |
-| config_file   | string            | The file containing the tests definitions                                 |
-| update_method | `request`, `cron` | When run tests. Request: on every HTTP request. Cron: by calling cron.php |
-| storage_type  | `file`            | If using cron. How save test results. Currently only file is available    |
-| file_name     | string            | If using file. Where save test results                                    |
+| Settings        | Values            | Description                                                               |
+| --------------- |------------------ | ------------------------------------------------------------------------- |
+| `server_name`   | string            | The service name, used in the page title                                  |
+| `config_file`   | string            | The file containing the tests definitions                                 |
+| `update_method` | `request`, `cron` | When run tests. Request: on every HTTP request. Cron: by calling cron.php |
+| `storage_type`  | `file`            | If using cron. How save test results. Currently only file is available    |
+| `file_name`     | string            | If using file. Where save test results                                    |
 
 ### Request vs Cron
 `cron` is better than `request`, as it allows faster page retrieving.
