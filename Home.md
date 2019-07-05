@@ -6,6 +6,6 @@ You can configure this software with Tests. With a Test you can check if your se
 
 ## Getting Started
 * Requirements
-* Installation
+* [Installation](https://github.com/Matte23/server-status-page/wiki/Requirements)
 * [Configuration](https://github.com/Matte23/server-status-page/wiki/Configuration)
 * [Tests](https://github.com/Matte23/server-status-page/wiki/Tests)
