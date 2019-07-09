@@ -1,7 +1,7 @@
 A Test is used to check if a determinate server / service is working.
 Tests configuration are stored into the config.json file. Example:
 
-```
+```json
 {
   "tests": [
     {
