@@ -1,6 +1,6 @@
 The config.php file hold the configuration. Here is an example
 
-```
+```php
 return [
     'server_name' => 'Server name',
     'config_file' => 'config.json',
