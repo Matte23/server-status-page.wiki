@@ -1,0 +1,2 @@
+Simply download the repository content into your web server installation. Subdirectories are supported.
+Then you can set up [configuration](https://github.com/Matte23/server-status-page/wiki/Configuration) and [tests](https://github.com/Matte23/server-status-page/wiki/Tests).
