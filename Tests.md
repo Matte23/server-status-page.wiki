@@ -16,7 +16,7 @@ Tests configuration are stored into the config.json file. Example:
       "type": "Telnet",
       "data": {
         "ip": "192.168.1.50",
-        "port": "25",
+        "port": 25,
         "expected": "220 example.com ESMTP\r\n"
       }
     }
@@ -37,40 +37,42 @@ This test return Operational if an host is online, false otherwise.
 
 Data:
 
-| Entry   | Description                                   |
-| ------- | --------------------------------------------- |
-| `ip`    | The ip of the host                            |
+| Entry   | Type   | Required | Description                                   |
+| ------- | ------ | -------- | --------------------------------------------- |
+| `ip`    | String | Yes      | The ip of the host                            |
 
 ## HTTP
 This test return Operational if a web page returns 200, Offline if it's not available, Error otherwise.
 
 Data:
 
-| Entry   | Description                                   |
-| ------- | --------------------------------------------- |
-| `url`   | The url of the web page                       |
+| Entry   | Type   | Required | Description                                   |
+| ------- | ------ | -------- | --------------------------------------------- |
+| `url`   | String | Yes      | The url of the web page                       |
 
 ## Port
 This test return Operational if a port is opened, Offline otherwise.
 
 Data:
 
-| Entry      | Required                 | Description                                              |
-| ---------- | ------------------------ | -------------------------------------------------------- |
-| `ip`       | Yes                      | The ip of the host                                       |
-| `port`     | Yes                      | The port to check                                        |
-| `type`     | No, default TCP          | The port type, set `udp` if you're dealing with an UDP port. Set `tcp` for a TCP port |
-| `timeout`  | No, default 10 (seconds) | How much time to wait before stop waiting for a response |
+| Entry      | Type    | Required                 | Description                                              |
+| ---------- | ------- | ------------------------ | -------------------------------------------------------- |
+| `ip`       | String  | Yes                      | The ip of the host                                       |
+| `port`     | Integer | Yes                      | The port to check                                        |
+| `type`     | String  | No, default TCP          | The port type, set `udp` if you're dealing with an UDP port. Set `tcp` for a TCP port |
+| `timeout`  | Integer | No, default 100 (milliseconds) | How much time to wait before stop waiting for a response |
 
 > **WARNING:**  The UDP port check is tricky and not always works. Before creating a new issue check if the tested server returns an ICMP Port unreachable when connecting to a closed port.
+
+> **Note:** If using UDP, remember that if the service is running, the test will last at least the time specified in `timeout`
 
 ## Telnet
 This test return Operational if a telnet server return a string equals to the expected entry, Offline if the server is unvailable, Error otherwise. This test is useful to check if a SMTP / IMAP server is working properly
 
 Data:
 
-| Entry      | Description                                   |
-| ---------- | --------------------------------------------- |
-| `ip`       | The ip of the host                            |
-| `port`     | The port of the service                       |
-| `expected` | The expected response of the server           |
+| Entry      | Type    | Required | Description                                   |
+| ---------- | ------- | -------- | --------------------------------------------- |
+| `ip`       | String  | Yes      | The ip of the host                            |
+| `port`     | Integer | Yes      | The port of the service                       |
+| `expected` | String  | Yes      | The expected response of the server           |
