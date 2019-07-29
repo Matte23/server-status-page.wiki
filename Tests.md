@@ -37,9 +37,11 @@ This test return Operational if an host is online, false otherwise.
 
 Data:
 
-| Entry   | Type   | Required | Description                                   |
-| ------- | ------ | -------- | --------------------------------------------- |
-| `ip`    | String | Yes      | The ip of the host                            |
+| Entry     | Type    | Required                | Description                                              |
+| --------- | ------- | ----------------------- | -------------------------------------------------------- |
+| `ip`      | String  | Yes                     | The ip of the host                                       |
+| `count`   | Integer | No, default 1           | How many packets to send                                 |
+| `timeout` | Integer | No, default 5 (seconds) | How much time to wait before stop waiting for a response |
 
 ## HTTP
 This test return Operational if a web page returns 200, Offline if it's not available, Error otherwise.
@@ -55,12 +57,12 @@ This test return Operational if a port is opened, Offline otherwise.
 
 Data:
 
-| Entry      | Type    | Required                 | Description                                              |
-| ---------- | ------- | ------------------------ | -------------------------------------------------------- |
-| `ip`       | String  | Yes                      | The ip of the host                                       |
-| `port`     | Integer | Yes                      | The port to check                                        |
-| `type`     | String  | No, default TCP          | The port type, set `udp` if you're dealing with an UDP port. Set `tcp` for a TCP port |
-| `timeout`  | Integer | No, default 100 (milliseconds) | How much time to wait before stop waiting for a response |
+| Entry      | Type    | Required                       | Description                                                                           |
+| ---------- | ------- | ------------------------------ | ------------------------------------------------------------------------------------- |
+| `ip`       | String  | Yes                            | The ip of the host                                                                    |
+| `port`     | Integer | Yes                            | The port to check                                                                     |
+| `type`     | String  | No, default TCP                | The port type, set `udp` if you're dealing with an UDP port. Set `tcp` for a TCP port |
+| `timeout`  | Integer | No, default 100 (milliseconds) | How much time to wait before stop waiting for a response                              |
 
 > **WARNING:**  The UDP port check is tricky and not always works. Before creating a new issue check if the tested server returns an ICMP Port unreachable when connecting to a closed port.
 
@@ -71,8 +73,9 @@ This test return Operational if a telnet server return a string equals to the ex
 
 Data:
 
-| Entry      | Type    | Required | Description                                   |
-| ---------- | ------- | -------- | --------------------------------------------- |
-| `ip`       | String  | Yes      | The ip of the host                            |
-| `port`     | Integer | Yes      | The port of the service                       |
-| `expected` | String  | Yes      | The expected response of the server           |
+| Entry      | Type    | Required                        | Description                                              |
+| ---------- | ------- | ------------------------------- | -------------------------------------------------------- |
+| `ip`       | String  | Yes                             | The ip of the host                                       |
+| `port`     | Integer | Yes                             | The port of the service                                  |
+| `expected` | String  | Yes                             | The expected response of the server                      |
+| `timeout`  | Integer | No, default 1000 (milliseconds) | How much time to wait before stop waiting for a response |
