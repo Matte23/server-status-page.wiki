@@ -69,7 +69,7 @@ Data:
 > **Note:** If using UDP, remember that if the service is running, the test will last at least the time specified in `timeout`
 
 ## Telnet
-This test return Operational if a telnet server return a string equals to the expected entry, Offline if the server is unvailable, Error otherwise. This test is useful to check if a SMTP / IMAP server is working properly
+This test return Operational if a telnet server return a string equals to the expected entry, Offline if the server is unavailable, Error otherwise. This test is useful to check if a SMTP / IMAP server is working properly
 
 Data:
 
@@ -79,3 +79,18 @@ Data:
 | `port`     | Integer | Yes                             | The port of the service                                  |
 | `expected` | String  | Yes                             | The expected response of the server                      |
 | `timeout`  | Integer | No, default 1000 (milliseconds) | How much time to wait before stop waiting for a response |
+
+## Certificate
+This test return Operational if a SSL/TLS certificate is still valid, Offline otherwise.
+
+Data:
+
+| Entry               | Type    | Required               | Description                                                                                      |
+| ------------------- | ------- | ---------------------- | ------------------------------------------------------------------------------------------------ |
+| `host`              | String  | Yes                    | The address of the host                                                                          |
+| `port`              | Integer | Yes                    | The port of the service                                                                          |
+| `verify_peer`       | Boolean | No, default true       | Whether to check the certificate chain                                                           |
+| `verify_peer_name`  | Boolean | No, default true       | Whether to check the hostname with the one specified in the certificate                          |
+| `allow_self_signed` | Boolean | No, default false      | Whether to accept self-signed certificates                                                       |
+| `timeout`           | Integer | No, default 1 (second) | How much time to wait before stop waiting for a response                                         |
+| `days`              | Integer | No, default 0 (days)   | If the certificate validity is less than this variable, the certificate is considered expired |
