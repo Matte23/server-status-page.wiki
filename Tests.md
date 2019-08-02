@@ -94,3 +94,5 @@ Data:
 | `allow_self_signed` | Boolean | No, default false      | Whether to accept self-signed certificates                                                       |
 | `timeout`           | Integer | No, default 1 (second) | How much time to wait before stop waiting for a response                                         |
 | `days`              | Integer | No, default 0 (days)   | If the certificate validity is less than this variable, the certificate is considered expired |
+
+> **Note:** To run this test, you also need the php-openssl extension. This module is precompiled into the PHP binary for most distro. If you encounter errors, try to search and install this module using your package manager
