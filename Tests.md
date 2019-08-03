@@ -3,6 +3,12 @@ Tests configuration are stored into the config.json file. Example:
 
 ```json
 {
+  "defaults": {
+    "Ping": {
+      "ip": "192.168.1.88",
+      "timeout": 10
+    }
+  },
   "tests": [
     {
       "name": "MyWebServer",
@@ -96,3 +102,19 @@ Data:
 | `days`              | Integer | No, default 0 (days)   | If the certificate validity is less than this variable, the certificate is considered expired |
 
 > **Note:** To run this test, you also need the php-openssl extension. This module is precompiled into the PHP binary for most distro. If you encounter errors, try to search and install this module using your package manager
+
+# Defaults
+You can change the default settings for every test by adding this to your json:
+```json
+  "defaults": {
+    "Telnet": {
+      "ip": "192.168.1.88",
+      "timeout": 5000
+    },
+    "Ping": {
+      "ip": "192.168.1.88",
+      "timeout": 10
+    }
+  },
+```
+Create an entry for each test you want to define custom default values. Then you can write your settings inside the curly brackets.
