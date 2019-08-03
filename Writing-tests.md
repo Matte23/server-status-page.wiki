@@ -8,8 +8,8 @@ class TestName extends Test
 
     // Specify here which configuration entries are required
     function defaults() {
-        $this->default[] = Entry::required('ip', 'string');
-        $this->default[] = Entry::optional('port', 'integer', 1);
+        static::$default[] = Entry::required('ip', 'string');
+        static::$default[] = Entry::optional('port', 'integer', 1);
     }
         
     // If the port given in the configuration is 80, the test passes
